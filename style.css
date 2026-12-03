@@ -1,0 +1,93 @@
+/* ====== Rang aur basic settings ====== */
+:root{
+  --ink:#10192b; --paper:#f6f8fb; --white:#ffffff;
+  --cyan:#0077a3; --cyan-light:#d9f0f8;
+  --magenta:#c2185b; --line:#d5dbe5; --muted:#4d586d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;line-height:1.6;font-size:18px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--magenta);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+
+/* ====== Navigation bar ====== */
+.nav{background:var(--ink);color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:16px;padding-bottom:16px}
+.brand{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:800;font-size:1.2rem;color:#fff;text-decoration:none}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+.nav a.link{color:#cfd8e6;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.nav a.link:hover,.nav a.link.active{color:#fff;border-bottom-color:#4cc9f0}
+
+/* ====== Buttons ====== */
+.btn{display:inline-block;background:var(--cyan);color:#fff;border:2px solid var(--cyan);
+  padding:12px 22px;border-radius:6px;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{background:#005f82;border-color:#005f82}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ====== Home page: hero ====== */
+.hero{padding:88px 0 56px}
+.hero p.lead{font-size:1.3rem;color:var(--muted)}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.sample{margin-top:48px;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:24px}
+.sheets{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.sheet{width:44px;height:58px;border:2px solid var(--line);background:#fff;border-radius:3px;
+  background-image:repeating-linear-gradient(#e8edf3 0 2px,transparent 2px 9px);background-size:70% 70%;
+  background-repeat:no-repeat;background-position:center}
+.sheet.keep{border-color:var(--cyan);background-color:var(--cyan-light)}
+.sheet.skip{opacity:.4}
+
+/* ====== Problem list ====== */
+.problems{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.problems li{background:var(--white);border:1px solid var(--line);border-left:6px solid var(--magenta);padding:16px 20px;border-radius:4px}
+.problems strong{display:block}
+
+/* ====== How it works: stages ====== */
+.stages{list-style:none;padding:0;margin:32px 0 0;counter-reset:s}
+.stages li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.stages li::before{content:counter(s);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:2rem;color:var(--cyan)}
+.stages p{margin:0;color:var(--muted)}
+
+/* ====== Print Smart tool ====== */
+.drop{background:var(--white);border:2px dashed var(--cyan);border-radius:10px;padding:32px;text-align:center}
+.drop input{font-size:1rem}
+#status{color:var(--muted);margin-top:12px;min-height:1.6em}
+#tool[hidden]{display:none}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:24px 0 16px}
+.bar label,.opts label{display:flex;flex-direction:column;font-weight:600;font-size:.95rem;gap:4px}
+input[type=text],input[type=number],select{font-size:1rem;padding:9px 10px;border:1px solid #9aa6ba;border-radius:5px;background:#fff;color:var(--ink)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;max-height:480px;overflow:auto;padding:6px}
+.thumb{background:var(--white);border:3px solid var(--line);border-radius:6px;padding:6px;cursor:pointer;text-align:center;font-size:.9rem;opacity:.5}
+.thumb canvas{max-width:100%;height:auto;display:block;margin:0 auto 4px}
+.thumb.on{border-color:var(--cyan);opacity:1;background:var(--cyan-light)}
+.opts{display:flex;gap:20px;flex-wrap:wrap;margin:24px 0}
+.opts .check{flex-direction:row;align-items:center;gap:8px}
+.result{background:var(--ink);color:#fff;border-radius:10px;padding:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.result div span{display:block;font-size:.95rem;color:#b8c4d8}
+.result div b{font-family:"Bricolage Grotesque",sans-serif;font-size:2.2rem}
+.result .big b{color:#ff8fb8}
+.note{color:var(--muted);font-size:.95rem;margin-top:14px}
+.total{margin-top:20px;font-weight:600}
+
+footer{background:var(--ink);color:#b8c4d8;padding:28px 0;font-size:.95rem}
+footer p{margin:0}
+@media (max-width:600px){body{font-size:17px}section{padding:48px 0}.nav ul{gap:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ====== Smart Scan ====== */
+.scan{background:var(--white);border:1px solid var(--line);border-left:6px solid var(--cyan);border-radius:6px;padding:20px 24px;margin:24px 0}
+.scan p{margin:0 0 12px}
+#report{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+#report li{padding-left:14px;border-left:4px solid var(--line)}
+#report li.good{border-left-color:var(--cyan)}
+#report li.warn{border-left-color:var(--magenta)}
+.thumb .badge{font-size:.8rem;font-weight:700;color:var(--magenta);min-height:1.2em}

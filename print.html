@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print Smart | Smart &amp; Sustainable Printing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html">Smart Printing</a>
+  <nav><ul>
+    <li><a class="link" href="index.html">Home</a></li>
+    <li><a class="link active" href="print.html">Print Smart</a></li>
+    <li><a class="link" href="how-it-works.html">How it works</a></li>
+  </ul></nav>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <h1>Print Smart</h1>
+  <p>Your file stays on your device. Nothing is uploaded to a server.</p>
+
+  <!-- Step 1: PDF choose karo -->
+  <div class="drop">
+    <label for="fileInput"><b>Choose a PDF file</b></label><br><br>
+    <input type="file" id="fileInput" accept="application/pdf">
+    <div id="status" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Baaki tool PDF load hone ke baad dikhega -->
+  <div id="tool" hidden>
+    <h2 style="margin-top:48px">Choose your pages</h2>
+    <p>Click a page to keep or skip it, or type a range.</p>
+
+    <div class="bar">
+      <label>Page range
+        <input type="text" id="rangeInput" placeholder="e.g. 1-3, 7, 10-12">
+      </label>
+      <button class="btn ghost" id="applyRange" type="button">Apply range</button>
+      <button class="btn ghost" id="selectAll" type="button">Select all</button>
+      <button class="btn ghost" id="clearAll" type="button">Clear</button>
+    </div>
+    <div id="thumbs" class="thumbs"></div>
+
+    <!-- AI Review: Claude page ka matlab padhkar faisla karta hai -->
+    <div class="scan">
+      <h3>AI Review</h3>
+      <p>The AI reads the text of your selected pages and decides which ones are worth printing, such as cover, index or filler pages. The text of those pages is sent to an AI service, so avoid confidential files.</p>
+      <div class="bar">
+        <label>What do you need?
+          <select id="aiGoal">
+            <option value="balanced">Everything useful</option>
+            <option value="core">Only the core content (revision)</option>
+          </select>
+        </label>
+        <label>Extra instruction (optional)
+          <input type="text" id="aiNote" maxlength="200" placeholder="e.g. only chapter 3 and 4">
+        </label>
+        <button class="btn" id="aiBtn" type="button">Review with AI</button>
+      </div>
+      <p id="aiStatus" class="note" role="status" aria-live="polite"></p>
+      <ul id="aiReport" hidden></ul>
+    </div>
+
+    <!-- Smart Notes: pages ke andar ka main content -->
+    <div class="scan">
+      <h3>Smart Notes</h3>
+      <p>The AI reads the full text of your selected pages and writes only the main points (definitions, key ideas, formulas, steps) as a short notes PDF. The text is sent to an AI service, so avoid confidential files.</p>
+      <div class="bar">
+        <label>Notes style
+          <select id="notesStyle">
+            <option value="short">Short (key points only)</option>
+            <option value="detailed">Detailed</option>
+          </select>
+        </label>
+        <button class="btn" id="notesBtn" type="button">Create notes</button>
+        <button class="btn ghost" id="notesDownload" type="button" disabled>Download notes PDF</button>
+      </div>
+      <p id="notesStatus" class="note" role="status" aria-live="polite"></p>
+      <div id="notesPreview" class="notes-preview" hidden></div>
+    </div>
+
+    <!-- Smart Scan: saare pages khud check karta hai -->
+    <div class="scan">
+      <h3>Smart Scan</h3>
+      <p>Scans every page, removes blank and repeated pages, trims empty margins, and picks the best layout for you. You can still change anything afterwards.</p>
+      <button class="btn" id="scanBtn" type="button">Scan all pages</button>
+      <ul id="report" hidden></ul>
+    </div>
+
+    <h2 style="margin-top:48px">Eco options</h2>
+    <div class="opts">
+      <label class="check"><input type="checkbox" id="doubleSided" checked> Double-sided printing</label>
+      <label class="check"><input type="checkbox" id="trim" disabled> Trim empty margins (after scan)</label>
+      <label>Pages per sheet side
+        <select id="perSheet">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="4">4</option>
+          <option value="6">6</option>
+        </select>
+      </label>
+      <label>Price per sheet
+        <input type="number" id="price" value="2" min="0" step="0.5">
+      </label>
+    </div>
+
+    <h2>Your savings</h2>
+    <div class="result" aria-live="polite">
+      <div><span>Pages selected</span><b id="rSelected">0</b></div>
+      <div><span>Sheets if you print everything</span><b id="rBefore">0</b></div>
+      <div><span>Sheets with Print Smart</span><b id="rAfter">0</b></div>
+      <div class="big"><span>Sheets saved</span><b id="rSaved">0</b></div>
+      <div><span>Cost now</span><b id="rCost">0</b></div>
+      <div class="big"><span>Money saved</span><b id="rMoney">0</b></div>
+    </div>
+    <p class="note">The downloaded PDF already has your layout applied (pages per sheet, trimmed margins). Only double-sided printing is left: turn it on in your printer's Print window.</p>
+    <div class="actions">
+      <button class="btn" id="download" type="button">Download optimized PDF</button>
+    </div>
+    <p class="total" id="totalSaved"></p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p>Design Thinking Project: Smart &amp; Sustainable Printing</p></div></footer>
+
+<!-- Libraries: PDF.js (preview) aur pdf-lib (naya PDF banane ke liye) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="script.js"></script>
+<script src="ai.js"></script>
+<script src="notes.js"></script>
+</body>
+</html>
